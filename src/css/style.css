@@ -1,0 +1,159 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0079bf;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.board {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.column {
+    background: #ebecf0;
+    border-radius: 10px;
+    width: 280px;
+    min-width: 280px;
+    padding: 12px;
+}
+
+.column-header {
+    font-weight: bold;
+    font-size: 14px;
+    padding: 8px;
+    margin-bottom: 12px;
+    color: #172b4d;
+}
+
+.cards-container {
+    min-height: 100px;
+    margin-bottom: 12px;
+}
+
+.card {
+    background: white;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    cursor: grab;
+    position: relative;
+    user-select: none;
+}
+
+.card.dragging {
+    opacity: 0.5;
+    cursor: grabbing;
+}
+
+.card:hover .delete-card {
+    display: block;
+}
+
+.delete-card {
+    display: none;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #999;
+    font-size: 16px;
+}
+
+.delete-card:hover {
+    color: #eb5a46;
+}
+
+.add-card-btn {
+    background: none;
+    border: none;
+    color: #5e6c84;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 8px;
+    width: 100%;
+    text-align: left;
+    border-radius: 6px;
+}
+
+.add-card-btn:hover {
+    background: #ffffff80;
+    color: #172b4d;
+}
+
+.card-form {
+    background: white;
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 8px;
+}
+
+.card-form textarea {
+    width: 100%;
+    border: none;
+    resize: vertical;
+    font-size: 14px;
+    padding: 8px;
+    font-family: inherit;
+}
+
+.card-form textarea:focus {
+    outline: none;
+}
+
+.card-form-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.card-form-submit {
+    background: #0079bf;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.card-form-cancel {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #5e6c84;
+    padding: 6px 12px;
+}
+
+.drag-over {
+    background: #ffffff80;
+    border-radius: 6px;
+}
+
+.drag-over::before {
+    content: '';
+    display: block;
+    height: 60px;
+    background: #ffffff80;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
